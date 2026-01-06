@@ -1,0 +1,34 @@
+version: '3'
+services:
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka
+    ports:
+      - 9092:9092
+    environment:
+      # ID del nodo (como solo hay uno, es el 1)
+      KAFKA_NODE_ID: 1
+      # Roles: hace de broker (guarda datos) y controller (gestiona el cluster)
+      KAFKA_PROCESS_ROLES: broker,controller
+      # Oyentes (Puertos)
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      # Cómo te conectas tú desde fuera (localhost) vs red interna
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      # Puerto para gestión interna (reemplaza a Zookeeper)
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # Configuración del quorum (se vota a sí mismo porque está solo)
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      # Para que no se queje si tienes solo 1 nodo
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+  kafka-ui:
+    container_name: kafka-ui
+    image: provectuslabs/kafka-ui:latest
+    ports:
+      - 8080:8080
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    depends_on:
+      - kafka

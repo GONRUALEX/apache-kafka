@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+	<groupId>com.microservice.kafka</groupId>
+	<artifactId>kafkaspring</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	</parent>
+	<groupId>com.lib.utils</groupId>
+	<artifactId>librery</artifactId>
+	<name> librery</name>
+	<description>librery of utils</description>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<packaging>jar</packaging>
+ <dependencies>
+        <!-- Solo dependencias puras (Jackson, Lombok, etc.) -->
+        <!-- NO pongas spring-boot-starter-web aquí -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+    </dependencies>
+ <build>
+        <plugins>
+            <!-- ¡CRÍTICO! -->
+            <!-- Spring Boot intenta repackagear todo en un JAR ejecutable por defecto. -->
+            <!-- Debemos DESACTIVARLO para esta librería, o los otros servicios no podrán leerla. -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip> <!-- Esto le dice: "No busques un main(), esto es solo una lib" -->
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

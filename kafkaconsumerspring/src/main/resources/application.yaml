@@ -1,0 +1,14 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: kafkaconsumerspring
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: shipping.group.prod
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.cloudevents.kafka.CloudEventDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
